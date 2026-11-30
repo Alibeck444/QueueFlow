@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: queueflow-api
+    runtime: python
+    region: frankfurt
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: sh render-start.sh
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: .onrender.com
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: DJANGO_FRONTEND_ORIGINS
+        sync: false
+      - key: DEMO_MODE
+        value: "1"
+      - key: SEED_DEMO
+        value: "1"
