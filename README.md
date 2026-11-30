@@ -65,7 +65,7 @@ Docker-запуск рассчитан на демонстрацию: backend р
 ### 1. Backend
 
 ```powershell
-git clone https://github.com/Amin-html/QueueFlow.git
+git clone https://github.com/Alibeck444/QueueFlow.git
 cd QueueFlow\backend
 
 py -m venv .venv
