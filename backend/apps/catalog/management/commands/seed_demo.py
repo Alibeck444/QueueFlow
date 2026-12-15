@@ -200,7 +200,7 @@ class Command(BaseCommand):
         ]
         events = []
         with explicit_timestamps(Ticket, QueueEvent):
-            Ticket.objects.bulk_create(tickets, batch_size=500)
+            Ticket.objects.bulk_create(tickets, batch_size=500, ignore_conflicts=True)
             for plan, ticket in zip(plans, tickets):
                 staff = plan["window"].staff if plan["window"] else None
                 visitor = plan["visitor"]
